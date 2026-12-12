@@ -1,7 +1,7 @@
 name: kuzatuv
 on:
   schedule:
-    - cron: '*/10 * * * *'   # oraliq (sukut 10 daqiqa)
+    - cron: '3-59/10 * * * *'   # oraliq (sukut 10 daqiqa)
   workflow_dispatch:
     inputs:
       soxta:
