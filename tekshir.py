@@ -2,15 +2,15 @@
 # Holat — holat.json (repoga yoziladi). N marta ketma-ket yiqilsa — bitta signal; tiklansa — bitta «✅ tiklandi».
 # Sozlama: sozlama.json (manzillar, N); oraliq — .github/workflows/kuzatuv.yml cron (sukut 10 daqiqa);
 # kimga — secret TG_CHAT (sukut Owner chati), bot — secret TG_TOKEN (Boss bot).
-# SOXTA=1 — sinov: manzillar o'rniga mavjud bo'lmagan sahifa, holat alohida faylda (holat-sinov.json).
+# Sinov: SOXTA=1 — mavjud bo'lmagan sahifa, SOXTA=2 — asl manzillar; holat alohida (holat-sinov.json).
 import json, os, time, urllib.request, urllib.parse, datetime
 
 BU = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(os.path.join(BU, 'sozlama.json'), encoding='utf-8'))
-SOXTA = os.environ.get('SOXTA') == '1'
-if SOXTA:
+SOXTA = os.environ.get('SOXTA', '0')   # 1 — soxta manzil, 2 — asl manzil; ikkalasi ham sinov holatida
+if SOXTA == '1':
     S['tekshiruvlar'] = [{'manzil': 'https://nuqtatech.uz/yoq-sahifa-5458-sinov.json', 'kutilgan': '"listings":[{'}]
-HF = os.path.join(BU, 'holat-sinov.json' if SOXTA else 'holat.json')
+HF = os.path.join(BU, 'holat-sinov.json' if SOXTA in ('1', '2') else 'holat.json')
 
 def ol(t):
     try:
