@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       soxta:
-        description: 'Sinov: soxta manzil (1)'
+        description: 'Sinov: 1 — soxta manzil, 2 — asl manzil (sinov holati)'
         default: '0'
 concurrency: kuzatuv
 permissions:
